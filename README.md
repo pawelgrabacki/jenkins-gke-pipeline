@@ -1,6 +1,8 @@
 # jenkins-gke-pipeline
  
 A small Python/Flask web app with a full CI/CD pipeline. when code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Docker Hub and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
+
+[dockerhub repository](https://hub.docker.com/repository/docker/pawelgrabacki/jenkins-gke-pipeline/general)
  
 ## Architecture
  
