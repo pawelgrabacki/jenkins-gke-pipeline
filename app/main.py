@@ -15,9 +15,9 @@ def hello():
             <h1>Hello from Flask</h1>
 
             <h3>
-              Hello World from GCP Compute instance with Docker Image containing simple Python/Flask app that was created form Github Repo.
+              Hello World from GCP GKE with Docker Image containing simple Python/Flask app that was created form Github Repo.
               <br>
-              Paweł Grabacki - 15939!!!!!
+              Paweł Grabacki - 64287!!!!!
             </h3>
 
             <p><b>Jenkins Build Number:</b> {build_number}</p>
@@ -25,12 +25,12 @@ def hello():
             <p>This is HTML returned directly from main.py</p>
 
             <ul>
-              <li><a href="https://github.com/pawelgrabacki/python-demo-app">
-                github/pawelgrabacki/python-demo-app
+              <li><a href="https://github.com/pawelgrabacki/jenkins-gke-pipeline">
+                github.com/pawelgrabacki/jenkins-gke-pipeline
               </a></li>
 
-              <li><a href="https://hub.docker.com/r/pawelgrabacki/python-demo-app">
-                dockerhub/pawelgrabacki/python-demo-app
+              <li><a href="https://hub.docker.com/repository/docker/pawelgrabacki/jenkins-gke-pipeline">
+                /dockerhub/pawelgrabacki/jenkins-gke-pipeline
               </a></li>
             </ul>
 
