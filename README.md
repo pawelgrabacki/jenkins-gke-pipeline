@@ -6,6 +6,7 @@ A small Python/Flask web app with a full CI/CD pipeline. when code is pushed to 
 
  [jenkins-gke-pipeline github project](https://github.com/users/pawelgrabacki/projects/20)  
  [dockerhub repository](https://hub.docker.com/repository/docker/pawelgrabacki/jenkins-gke-pipeline/general)
+ [devlog](https://your-devlog-url)
 ## Architecture
  
 ```mermaid
@@ -31,5 +32,5 @@ flowchart LR
     user[Browser] --> svc
 ```
  
-<!-- Paweł Grabacki 15939 -->
+[Project progress and notes](https://your-devlog-url)
  
