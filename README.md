@@ -31,3 +31,6 @@ flowchart LR
     hub -- pull --> gke
     user[Browser] --> svc
 ```
+
+
+[LICENSE](LICENSE.md)
