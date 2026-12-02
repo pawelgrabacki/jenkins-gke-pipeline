@@ -4,7 +4,7 @@ pipeline {
   stages {
     stage('Hello World') {
       steps {
-        echo 'Hello WSEI 15939 from Jenkins!'
+        echo 'Hi from Jenkins!'
       }
     }
   }
