@@ -17,7 +17,7 @@ def hello():
             <h3>
               Hello World from GCP GKE with Docker Image containing simple Python/Flask app that was created form Github Repo.
               <br>
-              Paweł Grabacki - 64287!!!!!
+              Paweł Grabacki
             </h3>
 
             <p><b>Jenkins Build Number:</b> {build_number}</p>
