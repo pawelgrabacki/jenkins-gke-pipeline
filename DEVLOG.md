@@ -3,7 +3,7 @@
 - Choose correct project, Cloned this repo on Cloud shell GCP.
 - Created sh script that starts e2-small instance and tested it initially
 
-![alt text](01.png)
+![alt text](docs/01.png)
 
 ## 01.12.2026
 - Changed direction of project a bit
@@ -13,4 +13,4 @@
 - Created GCP project (same name as repo)
 - Created Dockerhub Repo (same name)  
 
-![alt text](02.png)
+![alt text](docs/02.png)
