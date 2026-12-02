@@ -32,6 +32,7 @@ pipeline {
 
     stage('Build Docker image') {
       steps {
+<<<<<<< HEAD
         sh """
           docker build -t ${DOCKERHUB_REPO}:${IMAGE_TAG} .
           docker tag ${DOCKERHUB_REPO}:${IMAGE_TAG} ${DOCKERHUB_REPO}:latest
@@ -114,6 +115,9 @@ pipeline {
           '''
         }
 
+=======
+        echo 'Hi from Jenkins!'
+>>>>>>> main
       }
     }
   }
