@@ -10,3 +10,7 @@
 - Adjusted project folder structure and files/organised repo
 - Created github project with issues
 - Updated main.py
+- Created GCP project (same name as repo)
+- Created Dockerhub Repo (same name)  
+
+![alt text](02.png)
