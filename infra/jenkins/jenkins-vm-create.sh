@@ -1,5 +1,5 @@
 #!/bin/bash
-set -suo pipefail
+set -euo pipefail
 
 PROJECT_ID="jenkins-gke-pipeline"
 ZONE="${ZONE:-europe-central2-a}"
