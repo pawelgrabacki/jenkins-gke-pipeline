@@ -1,3 +1,11 @@
+## 04.12.2026
+- Fixed *.sh script for Vm (compute engine instance)
+- Created correct permission for it to execute (chmod +x jenkins-vm-create.sh)
+- Initially tested if its working (compute engine instance showed up in GCP compute engine view)
+
+![alt text](docs/03.png)  
+
+
 ## 02.12.2026
 - Did  initial setup of infra scripts (placed them in folders)
 - Choose correct project, Cloned this repo on Cloud shell GCP.
