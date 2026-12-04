@@ -32,5 +32,7 @@ flowchart LR
     user[Browser] --> svc
 ```
 
+> **Note:** The first version deploys only to a **dev** environment. Separate **test** and **prod** environments are planned once the dev pipeline works end to end.
+
 
 [LICENSE](LICENSE.md)
