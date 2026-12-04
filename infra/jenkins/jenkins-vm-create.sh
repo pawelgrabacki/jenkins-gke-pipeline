@@ -3,7 +3,7 @@ set -euo pipefail
 
 PROJECT_ID="${PROJECT_ID:-jenkins-gke-pipeline}"
 ZONE="${ZONE:-europe-central2-a}"
-VM_NAME="${VM_NAME:-demo-vm}"
+VM_NAME="${VM_NAME:-jenkins-vm}"
 MACHINE_TYPE="${MACHINE_TYPE:-e2-small}"
 
 # creating e2 instance (skip if it already exists)
