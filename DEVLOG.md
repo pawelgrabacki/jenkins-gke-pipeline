@@ -2,6 +2,7 @@
 - Fixed *.sh script for Vm (compute engine instance)
 - Created correct permission for it to execute (chmod +x jenkins-vm-create.sh)
 - Initially tested if its working (compute engine instance showed up in GCP compute engine view)
+- Created basic docker file for future contenerised jenkins instalation
 
 ![alt text](docs/03.png)  
 
