@@ -10,8 +10,6 @@
 #     -v jenkins_home:/var/jenkins_home \
 #     jenkins
 #
-# Initial admin password (for the setup wizard at http://<host>:8080):
-#   docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 
 FROM jenkins/jenkins:lts-jdk21
 
