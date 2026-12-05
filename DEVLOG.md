@@ -1,3 +1,13 @@
+## 06.12.2026
+- Instalation default of default plugins
+- Admin & password setup
+- Project setup (single pipeline)
+- Changed language to english via "Locale" plugin
+
+![alt text](docs/08.png) 
+![alt text](docs/07.png)  
+
+
 ## 05.12.2026
 - Did gcloud cli setup on my pc (for future ssh jenkins web ui access)
 - Created vm (compute ingine) via prepared script
