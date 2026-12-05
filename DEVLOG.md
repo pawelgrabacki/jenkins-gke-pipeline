@@ -6,7 +6,7 @@
 - Run nginx docker container for while with configured ports to test if website will appear  in browser  
 - Created custom image with jenkins form dockerfile 
 - Started container based on that image (wesite is visible via ssh tunnel) no open ports
-- Logged to jenkins via initial password that i took from docker logs
+- Logged to jenkins via initial password that i took from docker logs [video](https://www.youtube.com/watch?v=aCOH61b1bps)
 
 ![alt text](docs/06.png) 
 ![alt text](docs/05.png)  
