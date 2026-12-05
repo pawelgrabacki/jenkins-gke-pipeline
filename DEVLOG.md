@@ -1,3 +1,12 @@
+## 05.12.2026
+- Did gcloud cli setup on my pc (for future ssh jenkins web ui access)
+- Created vm (compute ingine) via prepared script
+- Did setup of  vm isntalled docker + git  and cloned repo there
+- connected to  vm via putty (ssh)
+- Run nginx docker container with configured ports to test if websie will appear  browser  
+
+![alt text](docs/04.png)  
+
 ## 04.12.2026
 - Fixed *.sh script for Vm (compute engine instance)
 - Created correct permission for it to execute (chmod +x jenkins-vm-create.sh)
