@@ -2,7 +2,7 @@
 - Instalation default of default plugins
 - Admin & password setup
 - Project setup (single pipeline)
-- Changed language to english via "Locale" plugin
+- Changed language to english via "Locale" plugin  
 
 ![alt text](docs/08.png) 
 ![alt text](docs/07.png)  
