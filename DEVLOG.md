@@ -3,9 +3,14 @@
 - Created vm (compute ingine) via prepared script
 - Did setup of  vm isntalled docker + git  and cloned repo there
 - connected to  vm via putty (ssh)
-- Run nginx docker container with configured ports to test if website will appear  in browser  
+- Run nginx docker container for while with configured ports to test if website will appear  in browser  
+- Created custom image with jenkins form dockerfile 
+- Started container based on that image (wesite is visible via ssh tunnel) no open ports
+- Logged to jenkins via initial password that i took from docker logs
 
-![alt text](docs/04.png)  
+![alt text](docs/06.png) 
+![alt text](docs/05.png)  
+![alt text](docs/04.png)
 
 ## 04.12.2026
 - Fixed *.sh script for Vm (compute engine instance)
