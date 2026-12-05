@@ -3,7 +3,7 @@
 - Created vm (compute ingine) via prepared script
 - Did setup of  vm isntalled docker + git  and cloned repo there
 - connected to  vm via putty (ssh)
-- Run nginx docker container with configured ports to test if websie will appear  browser  
+- Run nginx docker container with configured ports to test if website will appear  in browser  
 
 ![alt text](docs/04.png)  
 
@@ -12,7 +12,7 @@
 - Created correct permission for it to execute (chmod +x jenkins-vm-create.sh)
 - Initially tested if its working (compute engine instance showed up in GCP compute engine view)
 - Created basic docker file for future contenerised jenkins instalation
-- Changes scope of project a bit
+- Changed scope of project a bit
 
 ![alt text](docs/03.png)  
 
