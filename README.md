@@ -15,7 +15,7 @@ flowchart LR
     gh -- poll every 2 min --> jenkins
  
     subgraph gcp[GCP project: jenkins-gke-pipeline]
-        subgraph vpc[Custom VPC]
+        subgraph vpc[jenkins-gke-pipeline-vpc]
             subgraph vm[GCE VM: jenkins-vm]
                 jenkins[Jenkins container]
             end
