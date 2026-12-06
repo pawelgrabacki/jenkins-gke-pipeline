@@ -28,10 +28,6 @@ def hello():
               <li><a href="https://github.com/pawelgrabacki/jenkins-gke-pipeline">
                 github.com/pawelgrabacki/jenkins-gke-pipeline
               </a></li>
-
-              <li><a href="https://hub.docker.com/repository/docker/pawelgrabacki/jenkins-gke-pipeline">
-                /dockerhub/pawelgrabacki/jenkins-gke-pipeline
-              </a></li>
             </ul>
 
             <p>Update #1</p>
