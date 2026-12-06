@@ -1,4 +1,5 @@
 ## 06.12.2026
+- Changed artifact registry that will be using to Google ones (Artifact Registry)
 - Instalation default of default plugins
 - Admin & password setup
 - Project setup (single pipeline)

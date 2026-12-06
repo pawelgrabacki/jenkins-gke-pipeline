@@ -1,11 +1,11 @@
 **Work in progress**
 # jenkins-gke-pipeline
  
-A small Python/Flask web app with a full CI/CD pipeline. when code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Docker Hub and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
+A small Python/Flask web app with a full CI/CD pipeline. when code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Google Artifact Registry and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
 
 - [Devlog](DEVLOG.md)
- - [jenkins-gke-pipeline github project](https://github.com/users/pawelgrabacki/projects/20)  
- - [dockerhub repository](https://hub.docker.com/repository/docker/pawelgrabacki/jenkins-gke-pipeline/general)
+- [jenkins-gke-pipeline github project](https://github.com/users/pawelgrabacki/projects/20)
+
  
 ## Architecture
  
@@ -19,7 +19,7 @@ flowchart LR
     end
  
     jenkins -- lint, test, build --> img[(Docker image<br/>:BUILD_NUMBER)]
-    img -- push --> hub[Docker Hub]
+    img -- docker push --> ar[Google Artifact Registry<br/>Docker repository]
     jenkins -- kubectl apply -k --> gke
  
     subgraph gke[GKE Autopilot: demo-autopilot]
@@ -28,7 +28,7 @@ flowchart LR
         svc -.HPA 2-5.-> p3[pod]
     end
  
-    hub -- pull --> gke
+    ar -- pull --> gke
     user[Browser] --> svc
 ```
 
