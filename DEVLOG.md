@@ -45,6 +45,3 @@
 - Created github project with issues
 - Updated main.py
 - Created GCP project (same name as repo)
-- Created Dockerhub Repo (same name)  
-
-![alt text](docs/02.png)
