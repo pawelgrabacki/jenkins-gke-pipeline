@@ -1,8 +1,11 @@
+
+// TODO
+
 pipeline {
   agent any
 
   stages {
-    stage('Hello World') {
+    stage('TODO') {
       steps {
         echo 'Hi from Jenkins!'
       }
