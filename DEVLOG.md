@@ -1,5 +1,7 @@
 
-
+## 11.12.2026
+- Service account setup for terraform (gcp console/ui)
+- Provisioned service accoint for jenkins in iam.tf
 
 ## 08.12.2026
 

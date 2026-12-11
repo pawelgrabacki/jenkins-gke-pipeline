@@ -1,11 +1,11 @@
 **Work in progress**
 # jenkins-gke-pipeline
  
-A small Python/Flask web app with a full CI/CD pipeline. when code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Google Artifact Registry and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
+A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Google Artifact Registry and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
 
 - [Devlog](DEVLOG.md)
-- [jenkins-gke-pipeline github project](https://github.com/users/pawelgrabacki/projects/20)  
-- [Dockerhub](https://hub.docker.com/r/pawelgrabacki/jenkins-gke-pipeline) (changed it for Google Artifact Registry)
+- [jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
+- [Docker Hub](https://hub.docker.com/r/pawelgrabacki/jenkins-gke-pipeline) (replaced by Google Artifact Registry)
 
 
  
@@ -41,7 +41,7 @@ flowchart LR
     lb --> svc
 ```
 
-Both the Jenkins VM and the GKE cluster run in a **jenkins-gke-pipeline-vpc** (own subnets, firewall rules and IP ranges for pods/services) instead of the `default` network. The Kubernetes `Service` of type `LoadBalancer` provisions a Google Cloud Load Balancer with an external IP that routes traffic from the internet to the app pods.
+Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-pipeline-vpc** network (own subnets, firewall rules and IP ranges for pods/services) instead of the `default` network. The Kubernetes `Service` of type `LoadBalancer` provisions a Google Cloud Load Balancer with an external IP that routes traffic from the internet to the app pods.
 
 > **Note:** The first version deploys only to a **dev** environment. Separate **test** and **prod** environments are planned once the dev pipeline works end to end.
 
