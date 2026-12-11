@@ -1,4 +1,4 @@
-# variables for now
+# variables for now 
 
 variable "gcp_project_id" {
     description = "GCP project ID"
