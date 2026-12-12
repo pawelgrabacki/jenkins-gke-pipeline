@@ -1,6 +1,7 @@
 ## 12.12.2026
-- Provisioned test storrage bucket to see if evrything works correctly with GCP and destroyed it
 - Provisioned custom VPC in vpc.tf
+- Provisioned test storrage bucket to see if evrything works correctly with GCP and destroyed it
+
 ![alt text](docs/12.png) 
 ![alt text](docs/11.png) 
 ## 11.12.2026
