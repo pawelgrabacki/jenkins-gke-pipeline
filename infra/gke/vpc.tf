@@ -16,9 +16,11 @@ resource "google_compute_subnetwork" "subnet" {
   ip_cidr_range = "10.10.0.0/24"
 }
 
-# allow SSH (22) and Jenkins UI (8080) from your IP, only to VMs tagged "jenkins"
+# allow SSH (22) and Jenkins UI (8080) only through Google IAP tunnel, only to VMs tagged "jenkins"
+# connect with: gcloud compute ssh jenkins-vm --tunnel-through-iap
+#               gcloud compute start-iap-tunnel jenkins-vm 8080 --local-host-port=localhost:8080
 resource "google_compute_firewall" "jenkins" {
-  name    = "${var.gcp_vpc_name}-allow-jenkins"
+  name    = "${var.gcp_vpc_name}-allow-jenkins-iap"
   network = google_compute_network.vpc.id
 
   allow {
@@ -26,6 +28,6 @@ resource "google_compute_firewall" "jenkins" {
     ports    = ["22", "8080"]
   }
 
-  source_ranges = [var.my_ip_cidr]
+  source_ranges = ["35.235.240.0/20"] # Google IAP address range
   target_tags   = ["jenkins"]
 }
