@@ -1,8 +1,10 @@
 ## 12.12.2026
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
+- Switched Jenkins access to Google IAP tunnel instead of allowing my public IP in the firewall (my IP is dynamic). Firewall now allows ports 22 and 8080 only from IAP range 35.235.240.0/20, so Jenkins has no ports open to the internet and access is controlled by my Google account (IAM)
 - Provisioned test storage bucket to see if everything works correctly with GCP and destroyed it
 - Added *.exe to .gitginore (terraform)
+- Replaced IP-based firewall rule with Google IAP tunnel access (ports 22 and 8080 open only to IAP range 35.235.240.0/20, no ports open to the internet)
 
 ![docs/13](docs/13.png) 
 ![docs/12](docs/12.png) 
