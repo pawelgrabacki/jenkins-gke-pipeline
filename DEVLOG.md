@@ -3,15 +3,16 @@
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
 - Switched Jenkins access to Google IAP tunnel instead of allowing my public IP in the firewall (my IP is dynamic). Firewall now allows ports 22 and 8080 only from IAP range 35.235.240.0/20, so Jenkins has no ports open to the internet and access is controlled by my Google account (IAM)
 - Provisioned test storage bucket to see if everything works correctly with GCP and destroyed it
-- Added *.exe to .gitginore (terraform)
-- Replaced IP-based firewall rule with Google IAP tunnel access (ports 22 and 8080 open only to IAP range 35.235.240.0/20, no ports open to the internet)
+- Added .terraform/ and *.exe to .gitignore (GitHub rejected the push because of the 125 MB Terraform provider binary) and removed the binary from git history
 
 ![docs/13](docs/13.png) 
 ![docs/12](docs/12.png) 
 ![docs/11](docs/11.png) 
+
 ## 11.12.2026
 - Service account setup for terraform (gcp console/ui)
-- Provisioned service accoint for jenkins in iam.tf
+- Provisioned service account for jenkins in iam.tf
+
 ![docs/10](docs/10.png) 
 
 
