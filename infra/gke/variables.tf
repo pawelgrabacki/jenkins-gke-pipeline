@@ -14,6 +14,11 @@ variable "gcp_vpc_name" {
   description = "GCP vpc name"
   type        = string
 }
+variable "my_ip_cidr" {
+  description = "Your public IP in CIDR form (e.g. 1.2.3.4/32) - allowed to reach Jenkins"
+  type        = string
+}
+
 #  test bucket hello world :)
 
 variable "gcp_bucket_name" {
