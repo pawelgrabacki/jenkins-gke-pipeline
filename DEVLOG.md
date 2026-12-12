@@ -2,7 +2,7 @@
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
 - Provisioned test storage bucket to see if everything works correctly with GCP and destroyed it
-
+![alt text](docs/13.png) 
 ![alt text](docs/12.png) 
 ![alt text](docs/11.png) 
 ## 11.12.2026
