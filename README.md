@@ -7,7 +7,13 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 - [jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
 - [Docker Hub](https://hub.docker.com/r/pawelgrabacki/jenkins-gke-pipeline) (replaced by Google Artifact Registry)
 
+## Progress
 
+- [x] VPC, subnet, firewall (Terraform)
+- [x] Jenkins in Docker on GCE, access via IAP
+- [ ] Jenkinsfile: lint, test, build, push
+- [ ] GKE Standard cluster
+- [ ] Deploy to GKE
  
 ## Architecture Plan
  
