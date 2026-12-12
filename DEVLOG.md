@@ -1,9 +1,9 @@
 ## 12.12.2026
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
-- Provisioned test storage bucket to see if everything 
+- Provisioned test storage bucket to see if everything works correctly with GCP and destroyed it
 - Added *.exe to .gitginore (terraform)
-works correctly with GCP and destroyed it
+
 ![docs/13](docs/13.png) 
 ![docs/12](docs/12.png) 
 ![docs/11](docs/11.png) 
