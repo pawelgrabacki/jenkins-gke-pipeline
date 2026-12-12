@@ -1,4 +1,6 @@
-
+## 12.12.2026
+- Provisioned test storrage bucket to see if evrything works correctly with GCP
+![alt text](docs/11.png) 
 ## 11.12.2026
 - Service account setup for terraform (gcp console/ui)
 - Provisioned service accoint for jenkins in iam.tf
