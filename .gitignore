@@ -1,0 +1,7 @@
+# Terraform
+
+*.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*
+crash.log
