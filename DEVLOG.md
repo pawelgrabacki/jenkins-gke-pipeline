@@ -1,14 +1,16 @@
 ## 12.12.2026
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
-- Provisioned test storage bucket to see if everything works correctly with GCP and destroyed it
-![alt text](docs/13.png) 
-![alt text](docs/12.png) 
-![alt text](docs/11.png) 
+- Provisioned test storage bucket to see if everything 
+- Added *.exe to .gitginore (terraform)
+works correctly with GCP and destroyed it
+![docs/13](docs/13.png) 
+![docs/12](docs/12.png) 
+![docs/11](docs/11.png) 
 ## 11.12.2026
 - Service account setup for terraform (gcp console/ui)
 - Provisioned service accoint for jenkins in iam.tf
-![alt text](docs/10.png) 
+![docs/10](docs/10.png) 
 
 
 ## 08.12.2026
@@ -21,7 +23,7 @@
 - Created *.tf files
 - Added .gitignore (TF credentials)
 - Folder structure fix
-![alt text](docs/09.png)
+![docs/09](docs/09.png)
 
 ## 06.12.2026
 - Installation of default plugins
@@ -29,8 +31,8 @@
 - Project setup (single pipeline)
 - Changed language to English via "Locale" plugin  
 
-![alt text](docs/08.png) 
-![alt text](docs/07.png)  
+![docs/08](docs/08.png) 
+![docs/07](docs/07.png)  
 
 
 ## 05.12.2026
@@ -43,9 +45,9 @@
 - Started container based on that image with volume setup (website is visible via SSH tunnel, no open ports)
 - Logged in to Jenkins with the initial password taken from docker logs [video](https://www.youtube.com/watch?v=aCOH61b1bps)
 
-![alt text](docs/06.png) 
-![alt text](docs/05.png)  
-![alt text](docs/04.png)
+![docs/06](docs/06.png) 
+![docs/05](docs/05.png)  
+![docs/04](docs/04.png)
 
 ## 04.12.2026
 - Fixed *.sh script for VM (Compute Engine instance)
@@ -54,7 +56,7 @@
 - Created basic Dockerfile for future containerised Jenkins installation
 - Changed scope of project a bit
 
-![alt text](docs/03.png)  
+![docs/03](docs/03.png)  
 
 
 ## 02.12.2026
@@ -62,7 +64,7 @@
 - Chose correct project, cloned this repo in GCP Cloud Shell
 - Created sh script that starts e2-small instance and tested it initially
 
-![alt text](docs/01.png)
+![docs/01](docs/01.png)
 
 ## 01.12.2026
 - Changed direction of project a bit
