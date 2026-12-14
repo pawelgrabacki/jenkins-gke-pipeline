@@ -10,7 +10,7 @@ def hello():
 
     return f"""
     <html>
-        <head><title>python-demo-app</title></head>
+        <head><title>jenkins-gke-pipeline</title></head>
         <body>
             <h1>Hello from Flask</h1>
 
@@ -31,7 +31,7 @@ def hello():
             </ul>
 
             <p>Update #1</p>
-            <p>Update #2</p>
+           
         </body>
     </html>
     """

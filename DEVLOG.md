@@ -1,3 +1,10 @@
+## 14.12.2026
+- Added test directory
+- Added test for the health check endpoint
+- Run tests locally
+
+
+![docs/14](docs/14.png)
 ## 12.12.2026
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
 - Moved jenkins-vm to the correct VPC (jenkins-gke-vpc)
