@@ -15,7 +15,8 @@ def hello():
             <h1>Hello from Flask</h1>
 
             <h3>
-              Hello World from GCP GKE with Docker Image containing simple Python/Flask app that was created form Github Repo.
+              Hello World from GCP GKE with Docker Image containing simple
+              Python/Flask app that was created form Github Repo.
               <br>
               Paweł Grabacki
             </h3>
@@ -31,7 +32,6 @@ def hello():
             </ul>
 
             <p>Update #1</p>
-           
         </body>
     </html>
     """

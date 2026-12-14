@@ -3,7 +3,7 @@
 - Added test for the health check endpoint
 - Run tests locally
 
-
+![docs/15](docs/15.png)
 ![docs/14](docs/14.png)
 ## 12.12.2026
 - Provisioned custom VPC, subnet and firewall rule in vpc.tf
