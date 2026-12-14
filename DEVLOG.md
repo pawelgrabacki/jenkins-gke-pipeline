@@ -1,7 +1,8 @@
 ## 14.12.2026
 - Added test directory
 - Added test for the health check endpoint
-- Run tests locally
+- Run tests+linter  locally
+- Fixed listed linter errors
 
 ![docs/15](docs/15.png)
 ![docs/14](docs/14.png)
