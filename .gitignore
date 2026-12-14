@@ -6,3 +6,8 @@
 *.tfstate.*
 *.exe
 crash.log
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
