@@ -13,6 +13,11 @@
 
 FROM jenkins/jenkins:lts-jdk21
 
-
+# Python for pipeline stages (lint + tests run in a virtualenv)
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+USER jenkins
 
 EXPOSE 8080 50000
