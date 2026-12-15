@@ -1,4 +1,4 @@
-// minimal ci pipeline: install dependencies, lint, test.
+// minimal CI pipeline: install dependencies, lint, test.
 // jenkins  checks GitHub for new commits every ~2 minutes (it has no public address, so no webhook).
 
 pipeline {
@@ -17,6 +17,12 @@ pipeline {
         '''
       }
     }
+
+   stage('Lint') {
+      steps {
+        sh '.venv/bin/python -m flake8 app tests'
+      }
+    }  
 
    
 }
