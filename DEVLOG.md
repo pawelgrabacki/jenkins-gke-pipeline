@@ -1,5 +1,12 @@
+## 15.1.2026
+
+- Prepared minimal jenkinsfile with stages lint, test setup lint test (polling evry 2 min for now)
+- Created Jenkinsfile with Setup (Python virtualenv), Lint (flake8) and Test (pytest) stages
+- Provisioned artifact registry via TF(terraform plan then apply)
 
 
+![docs/15](docs/17.png)
+![docs/15](docs/16.png)
 ## 14.12.2026
 - Added test directory
 - Added test for the health check endpoint
