@@ -1,4 +1,4 @@
-## 15.1.2026
+## 15.12.2026
 
 - Prepared minimal jenkinsfile with stages lint, test setup lint test (polling evry 2 min for now)
 - Created Jenkinsfile with Setup (Python virtualenv), Lint (flake8) and Test (pytest) stages
