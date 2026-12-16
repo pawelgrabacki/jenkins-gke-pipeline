@@ -1,0 +1,39 @@
+# Test: 3 pods with the custom nginx image + a public load balancer in front of them
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-test
+spec:
+  replicas: 3 # how many pods Kubernetes keeps running
+  selector:
+    matchLabels:
+      app: nginx-test # this Deployment manages pods with this label
+  template: # blueprint for each pod
+    metadata:
+      labels:
+        app: nginx-test
+    spec:
+      containers:
+        - name: nginx
+          image: europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/nginx-test:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests: # what each pod reserves on the node
+              cpu: 50m # 0.05 CPU
+              memory: 64Mi
+            limits: # the most each pod may use
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-test
+spec:
+  type: LoadBalancer # GKE creates a Google load balancer with a public IP
+  selector:
+    app: nginx-test # send traffic to pods with this label
+  ports:
+    - port: 80 # port on the load balancer
+      targetPort: 80 # port in the container
