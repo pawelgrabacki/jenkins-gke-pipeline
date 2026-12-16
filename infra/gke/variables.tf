@@ -21,3 +21,8 @@ variable "gcp_bucket_name" {
   type        = string
 }
 
+variable "gcp_zone" {
+  description = "GCP zone for the zonal GKE cluster"
+  type        = string
+}
+
