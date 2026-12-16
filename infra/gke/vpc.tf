@@ -14,6 +14,17 @@ resource "google_compute_subnetwork" "subnet" {
   network       = google_compute_network.vpc.id
   region        = var.gcp_region
   ip_cidr_range = "10.10.0.0/24"
+
+  # extra IP ranges for GKE (VPC-native cluster): one for pods, one for services
+  secondary_ip_range {
+    range_name    = "gke-pods"
+    ip_cidr_range = "10.20.0.0/16"
+  }
+
+  secondary_ip_range {
+    range_name    = "gke-services"
+    ip_cidr_range = "10.30.0.0/20"
+  }
 }
 
 # allow SSH (22) and Jenkins UI (8080) only through Google IAP tunnel, only to VMs tagged "jenkins"
