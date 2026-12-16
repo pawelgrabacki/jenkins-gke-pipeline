@@ -1,3 +1,18 @@
+## 16.12.2026
+
+- Defined zonal GKE Standard cluster in Terraform, in project VPC
+- Added subnet IP ranges for pods and services (VPC-native)
+- Created cluster with `terraform apply -target`
+- Connected kubectl via `get-credentials`, node `Ready`
+- Created simple hello world pod with nginx image for test
+- Node SSH blocked by firewall (by design), use kubectl instead
+- Learned: Google runs control plane, nodes are VMs, pods run on nodes
+- Destroyed cluster at the end with `terraform destroy -target` (to save costs)
+
+![docs/20](docs/20.png)
+![docs/19](docs/19.png)
+![docs/18](docs/18.png)
+
 ## 15.12.2026
 
 - Prepared minimal jenkinsfile with stages lint, test setup lint test (polling evry 2 min for now)
@@ -5,8 +20,8 @@
 - Provisioned artifact registry via TF(terraform plan then apply)
 
 
-![docs/15](docs/17.png)
-![docs/15](docs/16.png)
+![docs/17](docs/17.png)
+![docs/16](docs/16.png)
 ## 14.12.2026
 - Added test directory
 - Added test for the health check endpoint
