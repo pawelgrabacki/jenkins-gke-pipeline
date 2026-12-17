@@ -1,3 +1,20 @@
+## 18.12.2026
+
+- Switched Jenkins job to "Pipeline script from SCM" (Jenkinsfile from repo)
+- First build failed - no python3 in Jenkins container
+- Rebuilt Jenkins image with Python and replaced the container (data kept in volume)
+- First green build: Setup, Lint, Test
+- Builds now start automatically after push (pollSCM)
+- Limited polling to app related paths (app, tests, requirements, Dockerfile, Jenkinsfile)
+
+Screenshots
+
+![docs/28](docs/28.png)
+![docs/27](docs/27.png)
+![docs/26](docs/26.png)
+![docs/25](docs/25.png)
+![docs/24](docs/24.png)
+
 ## 17.12.2026
 
 - Created custom nginx image (Dockerfile + index.html) in k8s/nginx-test
