@@ -1,11 +1,4 @@
 ## 17.12.2026
-![docs/23](docs/23.png)
-![docs/22](docs/22.png)
-![docs/21](docs/21.png)
-
-
-
-## 17.12.2026
 
 - Created custom nginx image (Dockerfile + index.html) in k8s/nginx-test
 - Checked Dockerfile with hadolint
