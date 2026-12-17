@@ -1,3 +1,26 @@
+## 17.12.2026
+![docs/23](docs/23.png)
+![docs/22](docs/22.png)
+![docs/21](docs/21.png)
+
+
+
+## 17.12.2026
+
+- Created custom nginx image (Dockerfile + index.html) in k8s/nginx-test
+- Checked Dockerfile with hadolint
+- Built image locally and pushed it to Artifact Registry
+- Recreated GKE cluster with terraform
+- Wrote k8s manifest: Deployment with 3 replicas + LoadBalancer Service
+- Deployed it with `kubectl apply`, all 3 pods running
+- Opened the page in browser via external IP
+
+Screenshots
+
+![docs/23](docs/23.png)
+![docs/22](docs/22.png)
+![docs/21](docs/21.png)
+
 ## 16.12.2026
 
 - Defined zonal GKE Standard cluster in Terraform, in project VPC
@@ -6,7 +29,6 @@
 - Connected kubectl via `get-credentials`, node `Ready`
 - Created simple hello world pod with nginx image for test
 - Node SSH blocked by firewall (by design), use kubectl instead
-- Learned: Google runs control plane, nodes are VMs, pods run on nodes
 - Destroyed cluster at the end with `terraform destroy -target` (to save costs)
 
 ![docs/20](docs/20.png)
