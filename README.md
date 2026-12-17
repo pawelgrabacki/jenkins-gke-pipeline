@@ -13,10 +13,11 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 - [x] Jenkins in Docker on GCE, access via IAP
 - [x] Tests (pytest) + lint (flake8)
 - [x] Artifact Registry
-- [ ] Jenkinsfile: lint, test, build, push
-- [ ] GKE Standard cluster
-- [ ] Deploy to GKE 
-- [ ] Environments: dev / test / prod (namespaces + Customize, manual approval for prod)
+- [x] GKE Standard cluster (Terraform, VPC-native)
+- [x] Jenkinsfile: lint, test (runs automatically on push)
+- [ ] Jenkinsfile: build, push image to Artifact Registry
+- [ ] Deploy to GKE
+- [ ] Environments: dev / test / prod (namespaces + Kustomize, manual approval for prod)
 - [ ] Monitoring: uptime check on /health, dashboards and alerts
  
 ## Architecture Plan
