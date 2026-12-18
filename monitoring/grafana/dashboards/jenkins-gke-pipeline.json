@@ -1,0 +1,23 @@
+{
+  "uid": "jenkins-gke-pipeline",
+  "title": "jenkins-gke-pipeline",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Targets up",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(up)"
+        }
+      ]
+    }
+  ]
+}
