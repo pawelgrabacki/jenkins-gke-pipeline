@@ -1,8 +1,21 @@
 ## 19.12.2026
 
+- Wrote k8s manifest for flask-app: namespaces dev/test/prod, Deployment (3 replicas) + LoadBalancer Service in flask-app-dev
+- Checked manifest with `kubectl apply --dry-run` - fixed wrong apiVersion for Deployment (`v1` -> `apps/v1`)
+- Added .dockerignore and changed Dockerfile to copy only app code (requirements first for layer caching)
+- Built flask-app image in WSL and pushed it to Artifact Registry manually (test)
+- Deployed flask-app to GKE - pods running but page not loading
+- Found port mismatch: Service sent traffic to port 5000, Flask listens on 80 - fixed ports
+- Flask app reachable through the load balancer (curl + browser)
 
 Screenshots
-![docs/28](docs/29.png)
+
+![docs/34](docs/34.png)
+![docs/33](docs/33.png)
+![docs/32](docs/32.png)
+![docs/31](docs/31.png)
+![docs/30](docs/30.png)
+![docs/29](docs/29.png)
 
 ## 18.12.2026
 
