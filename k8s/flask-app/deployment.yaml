@@ -1,18 +1,18 @@
-# 
+# TODO namespace for now
 apiVersion: v1
 kind: Namespace
 metadata:
   name: flask-app-dev
 
 ---
-# 
+
 apiVersion: v1
 kind: Namespace
 metadata:
   name: flask-app-test
 
 ---
-# 
+
 apiVersion: v1
 kind: Namespace
 metadata:
