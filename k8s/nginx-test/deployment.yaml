@@ -1,9 +1,18 @@
 # Test: 3 pods with the custom nginx image + a public load balancer in front of them
 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nginx-test
+
+---
+
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-test
+  namespace: nginx-test
 spec:
   replicas: 3 # how many pods Kubernetes keeps running
   selector:
@@ -26,6 +35,7 @@ spec:
             limits: # the most each pod may use
               memory: 128Mi
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
