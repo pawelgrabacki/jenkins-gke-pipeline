@@ -5,7 +5,6 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 
 - [Devlog](DEVLOG.md)
 - [jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
-- [Docker Hub](https://hub.docker.com/r/pawelgrabacki/jenkins-gke-pipeline) (replaced by Google Artifact Registry)
 
 ## Progress
 
