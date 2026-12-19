@@ -20,7 +20,7 @@ metadata:
 
 ---
 # Deployment for the flask-app with 3 replicas and resource requests and limits 
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: flask-app
