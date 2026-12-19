@@ -1,4 +1,4 @@
-# TODO namespace for now
+# Namespaces   dev/test/prod (for now dev is main focus)
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -19,3 +19,44 @@ metadata:
   name: flask-app-prod
 
 ---
+# Deployment for the flask-app with 3 replicas and resource requests and limits
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: flask-app-dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      containers:
+        - name: flask-app
+          image: europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app:v1
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+---  
+# Service setup
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-app
+  namespace: flask-app-dev
+spec:
+  type: LoadBalancer
+  selector:
+    app: flask-app
+  ports:
+    - port: 5000
+      targetPort: 5000
