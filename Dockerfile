@@ -4,10 +4,12 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY app/ app/
+# dependencies 
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+# then only the app code (changes often, so it goes last)
+COPY app/ app/
 
 EXPOSE 80
 
