@@ -6,7 +6,7 @@
 - Built flask-app image in WSL and pushed it to Artifact Registry manually (test)
 - Deployed flask-app to GKE - pods running but page not loading
 - Found port mismatch: Service sent traffic to port 5000, Flask listens on 80 - fixed ports
-- Flask app reachable through the load balancer (curl + browser)
+- Flask app reachable through the load balancer (curl + browser) - [Video](https://www.youtube.com/watch?v=MMKI2-7lsXU)
 
 Screenshots
 
