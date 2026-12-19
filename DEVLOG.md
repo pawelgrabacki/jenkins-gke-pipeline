@@ -1,3 +1,9 @@
+## 19.12.2026
+
+
+Screenshots
+![docs/28](docs/29.png)
+
 ## 18.12.2026
 
 - Switched Jenkins job to "Pipeline script from SCM" (Jenkinsfile from repo)
