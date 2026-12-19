@@ -54,6 +54,22 @@ flowchart LR
     lb --> svc
 ```
 
+## Repository structure
+
+```
+app/                Flask application (main.py)
+tests/              pytest tests
+infra/gke/          Terraform: VPC, firewall, GKE cluster, Artifact Registry
+infra/jenkins/      Jenkins image (Dockerfile) + VM setup script
+k8s/flask-app/      Kubernetes manifests for the app (namespaces, Deployment, Service)
+k8s/nginx-test/     Test deployment used to try out GKE before the real app
+monitoring/         Prometheus / Grafana config (planned)
+docs/               Screenshots for the devlog
+Dockerfile          App image
+Jenkinsfile         CI/CD pipeline
+requirements.txt    Python dependencies
+```
+
 Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** network (own subnet, firewall rules and IP ranges for pods/services) instead of the `default` network. Jenkins has no ports open to the internet: the admin reaches SSH and the Jenkins UI only through a Google IAP tunnel, and Jenkins polls GitHub for changes (GitHub can't reach it, so no webhook). The cluster is **GKE Standard** with a manually managed node pool. The Kubernetes `Service` of type `LoadBalancer` provisions a Google Cloud Load Balancer with an external IP that routes traffic from the internet to the app pods.
 
 > **Note:** The first version deploys only to a **dev** environment. Separate **test** and **prod** environments are planned once the dev pipeline works end to end.
