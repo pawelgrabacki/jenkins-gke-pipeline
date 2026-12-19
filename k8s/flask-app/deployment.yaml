@@ -19,7 +19,7 @@ metadata:
   name: flask-app-prod
 
 ---
-# Deployment for the flask-app with 3 replicas and resource requests and limits
+# Deployment for the flask-app with 3 replicas and resource requests and limits 
 apiVersion: v1
 kind: Deployment
 metadata:
