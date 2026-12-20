@@ -1,8 +1,12 @@
-// minimal CI pipeline: install dependencies, lint, test.
-// jenkins  checks GitHub for new commits every ~2 minutes (it has no public address, so no webhook).
+// CI/CD pipeline: lint, test, build, push image to Artifact Registry, deploy to GKE.
+// Jenkins checks GitHub for new commits every ~2 minutes (it has no public address, so no webhook).
 
 pipeline {
   agent any
+
+  environment {
+    IMAGE = "europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app:${BUILD_NUMBER}"
+  }
 
   triggers {
     pollSCM('H/2 * * * *')
@@ -18,13 +22,13 @@ pipeline {
       }
     }
 
-   stage('Lint') {
+    stage('Lint') {
       steps {
         sh '.venv/bin/python -m flake8 app tests'
       }
-    }  
+    }
 
-   stage('Test') {
+    stage('Test') {
       steps {
         sh '.venv/bin/python -m pytest -v'
       }
@@ -35,10 +39,8 @@ pipeline {
         sh 'docker build -t flask-app:$BUILD_NUMBER .'
       }
     }
+
     stage('Push') {
-      environment {
-        IMAGE = "europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app:${BUILD_NUMBER}"
-      }
       steps {
         sh '''
           curl -s -H "Metadata-Flavor: Google" \
@@ -50,6 +52,15 @@ pipeline {
         '''
       }
     }
+
+    stage('Deploy') {
+      steps {
+        sh '''
+          gcloud container clusters get-credentials jenkins-gke-cluster --zone europe-central2-a --project jenkins-gke-pipeline
+          kubectl set image deployment/flask-app flask-app=$IMAGE -n flask-app-dev
+          kubectl rollout status deployment/flask-app -n flask-app-dev --timeout=120s
+        '''
+      }
+    }
   }
 }
-
