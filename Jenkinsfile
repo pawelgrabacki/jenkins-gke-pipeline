@@ -34,7 +34,7 @@ pipeline {
       steps {
         sh 'docker build -t flask-app:$BUILD_NUMBER .'
       }
-
+    }
     stage('Push') {
       environment {
         IMAGE = "europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app:${BUILD_NUMBER}"
