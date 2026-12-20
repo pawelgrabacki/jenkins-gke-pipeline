@@ -3,20 +3,14 @@
 #
 # Build:
 #   docker build -t jenkins infra/jenkins
-#
-# Run:
-#   docker run -d --name jenkins --restart unless-stopped \
-#     -p 8080:8080 -p 50000:50000 \
-#     -v jenkins_home:/var/jenkins_home \ 
-#     jenkins
-#
+
 
 FROM jenkins/jenkins:lts-jdk21
 
-# Python for pipeline stages (lint + tests run in a virtualenv)
+# Python for lint + tests, docker-cli for the Build stage (uses the VM's Docker via the mounted socket)
 USER root
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 python3-venv \
+    && apt-get install -y --no-install-recommends python3 python3-venv docker-cli \
     && rm -rf /var/lib/apt/lists/*
 USER jenkins
 
