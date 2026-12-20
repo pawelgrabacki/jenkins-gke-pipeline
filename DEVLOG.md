@@ -1,3 +1,21 @@
+## 20.12.2026
+
+- Added Build stage to Jenkinsfile (`docker build`, image tagged with Jenkins build number)
+- Added docker-cli to Jenkins image, Jenkins uses VM's Docker through mounted socket (Docker-outside-of-Docker)
+- Created `jenkins-sa` service account in Terraform with `artifactregistry.writer` role only on app-images repo
+- Attached `jenkins-sa` to Jenkins VM (`cloud-platform` scope)
+- Added Push stage - Jenkins logs in to Artifact Registry with token from VM metadata server (no keys stored)
+- Build failed twice: missing `}` after Build stage, then `docker: not found` (old Jenkins image) - fixed both
+- First green build with Build + Push - image `flask-app:15` pushed to Artifact Registry by Jenkins
+
+Screenshots
+
+![docs/39](docs/39.png)
+![docs/38](docs/38.png)
+![docs/37](docs/37.png)
+![docs/36](docs/36.png)
+![docs/35](docs/35.png)
+
 ## 19.12.2026
 
 - Wrote k8s manifest for flask-app: namespaces dev/test/prod, Deployment (3 replicas) + LoadBalancer Service in flask-app-dev
