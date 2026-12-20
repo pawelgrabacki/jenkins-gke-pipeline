@@ -1,4 +1,4 @@
-#Artifact registry resource
+# Artifact Registry for app image
 
 resource "google_artifact_registry_repository" "app" {
   location      = var.gcp_region
