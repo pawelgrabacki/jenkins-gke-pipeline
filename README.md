@@ -14,7 +14,7 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 - [x] Artifact Registry
 - [x] GKE Standard cluster (Terraform, VPC-native)
 - [x] Jenkinsfile: lint, test (runs automatically on push)
-- [ ] Jenkinsfile: build, push image to Artifact Registry
+- [x] Jenkinsfile: build, push image to Artifact Registry
 - [ ] Deploy to GKE
 - [ ] Environments: dev / test / prod (namespaces + Kustomize, manual approval for prod)
 - [ ] Monitoring: uptime check on /health, dashboards and alerts
