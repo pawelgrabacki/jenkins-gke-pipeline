@@ -1,3 +1,21 @@
+## 21.12.2026
+
+- Added Deploy stage to Jenkinsfile (`get-credentials`, `kubectl set image`, `kubectl rollout status`)
+- Moved `IMAGE` variable to pipeline level so Push and Deploy use the same image
+- Gave `jenkins-sa` `roles/container.developer` in Terraform so Jenkins can deploy to GKE
+- Added gcloud, kubectl and gke-gcloud-auth-plugin to Jenkins image, rebuilt it on the VM
+- Applied flask-app manifest once by hand - `set image` only updates an existing Deployment
+- Some builds failed on the way (Deploy before tools/role were ready, Lint on whitespace in main.py) - fixed
+- Started working with PRs: changes on `dev` branch, merged to `main` via pull request
+- First full CI/CD run: merge to main -> lint, test, build, push, deploy - build #24 rolled out `flask-app:24` to GKE
+- Found: page shows `Jenkins Build Number: unknown` - BUILD_NUMBER is not passed into the container yet (next fix)
+- Recorded end-to-end demo (change on dev -> PR merge -> Jenkins pipeline -> deploy to GKE): [YouTube](https://www.youtube.com/watch?v=geyLtb3bk0M)
+
+Screenshots
+
+![docs/41](docs/41.png)
+![docs/40](docs/40.png)
+
 ## 20.12.2026
 
 - Added Build stage to Jenkinsfile (`docker build`, image tagged with Jenkins build number)
