@@ -33,7 +33,7 @@ def hello():
 
             <p>Update #1</p>
             <p>Update #2 on dev branch 20.12.2026 merged via pull request</p>
-            <p>Update #3 on dev branch 20.12.2026 merged via pull request</p>
+            
         </body>
     </html>
     """
