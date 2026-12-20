@@ -1,6 +1,6 @@
 ## 21.12.2026
 
-- Added Deploy stage to Jenkinsfile (`get-credentials`, `kubectl set image`, `kubectl rollout status`)
+- Added Deploy stage to Jenkinsfile  (`get-credentials`, `kubectl set image`, `kubectl rollout status`)
 - Moved `IMAGE` variable to pipeline level so Push and Deploy use the same image
 - Gave `jenkins-sa` `roles/container.developer` in Terraform so Jenkins can deploy to GKE
 - Added gcloud, kubectl and gke-gcloud-auth-plugin to Jenkins image, rebuilt it on the VM
