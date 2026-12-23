@@ -65,7 +65,5 @@ Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** n
 
 > **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl set image`. Next step: move deployments to a Helm chart and add **test** and **prod** environments (dev → test → prod).
 
-## Design decisions
 
-<details>
 [LICENSE](LICENSE.md)
