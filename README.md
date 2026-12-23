@@ -21,11 +21,23 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
  
 ## Architecture
  
-
+![Jenkins to GKE pipeline](docs/Architecture_01.svg)
 
 ## Repository structure
 
-![Jenkins to GKE pipeline](docs/Architecture_01.svg)
+```
+app/                Flask application (main.py)
+tests/              pytest tests
+infra/gke/          Terraform: VPC, firewall, GKE cluster, Artifact Registry
+infra/jenkins/      Jenkins image (Dockerfile) + VM setup script
+k8s/flask-app/      Kubernetes manifests for the app (namespaces, Deployment, Service)
+k8s/nginx-test/     Test deployment used to try out GKE before the real app
+monitoring/         Prometheus / Grafana config (planned, installed with Helm)
+docs/               Screenshots for the devlog
+Dockerfile          App image
+Jenkinsfile         CI/CD pipeline
+requirements.txt    Python dependencies
+```
 
 ## Workflow
 
