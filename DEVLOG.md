@@ -10,22 +10,27 @@ Done:
 - Added (and made them executable)`jenkins-vm-start.sh` and `jenkins-vm-stop.sh` to stop Jenkins VM when not in use and save costs
 - Fixed `jenkins-vm-create.sh` - now attaches `jenkins-sa` (cloud-platform scope), same as the running VM
 - Checked `jenkins-sa` roles: `artifactregistry.writer` only on `app-images` repo, `container.developer` on project
+- Migrate terraform.tfstate to gcs bucket
+
 
 Next:
-
-- Migrate terraform.tfstate to gcs bucket
 - Swap Flask dev server to gunicorn
 - Helm chart for dev/test/prod, then monitoring (Prometheus + Grafana with Helm)
 - Found: page shows `Jenkins Build Number: unknown` - BUILD_NUMBER is not passed into the container yet (next fix)
 
 Screenshots
 
+
 Current:
 ![docs/Architecture_03](docs/Architecture_03.svg)
 Planned:
 ![docs/Architecture_03](docs/Architecture_04.svg)
 
-
+Terraform state migration to GCS:
+![docs/45](docs/45.png)
+![docs/44](docs/44.png)
+![docs/43](docs/43.png)
+![docs/42](docs/42.png)
 
 ## 21.12.2026
 
