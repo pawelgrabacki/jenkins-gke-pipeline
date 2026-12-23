@@ -21,42 +21,11 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
  
 ## Architecture
  
-```mermaid
-flowchart LR
-    dev[git push / PR merge] --> gh[GitHub: main]
-    jenkins -- "polls every 2 min<br/>(outbound)" --> gh
-    admin[Admin PC] -- "IAP tunnel<br/>SSH :22, Jenkins UI :8080" --> jenkins
 
-    subgraph gcp[GCP project: jenkins-gke-pipeline]
-        subgraph vpc["VPC: jenkins-gke-vpc<br/>subnet 10.10.0.0/24<br/>pods 10.20.0.0/16, services 10.30.0.0/20"]
-            subgraph vm["GCE VM: jenkins-vm<br/>service account: jenkins-sa"]
-                jenkins[Jenkins container]
-            end
-
-            subgraph gke["GKE Standard: jenkins-gke-cluster<br/>(zonal, europe-central2-a, 1 node e2-medium)"]
-                subgraph ns[namespace: flask-app-dev]
-                    svc[Service<br/>type: LoadBalancer :80] --> p1[pod]
-                    svc --> p2[pod]
-                    svc --> p3[pod]
-                end
-            end
-        end
-
-        ar[(Artifact Registry<br/>europe-central2-docker.pkg.dev<br/>/jenkins-gke-pipeline/app-images/flask-app)]
-    end
-
-    jenkins -- "lint, test, build" --> img[Docker image<br/>flask-app:BUILD_NUMBER]
-    img -- "docker push<br/>(artifactregistry.writer)" --> ar
-    jenkins -- "kubectl set image<br/>+ rollout status<br/>(container.developer)" --> ns
-    ar -- "image pull<br/>(node service account)" --> gke
-
-    user[Browser] -- HTTP :80 --> lb[Google Cloud<br/>Load Balancer<br/>external IP]
-    lb --> svc
-```
 
 ## Repository structure
 
-![Jenkins to GKE pipeline](docs/jenkins-gke-dark-straight.svg)
+![Jenkins to GKE pipeline](docs/Architecture_01.svg)
 
 ## Workflow
 
