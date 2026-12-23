@@ -2,9 +2,24 @@
 
 A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Google Artifact Registry and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
 
+## Links
+
 - [Devlog](DEVLOG.md)
 - [Demo video: end-to-end CI/CD run (PR merge -> deploy to GKE)](https://www.youtube.com/watch?v=geyLtb3bk0M)
-- [jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
+- [Jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Cloud | Google Cloud (GCE, GKE Standard, Artifact Registry, IAP, VPC) |
+| Infrastructure as Code | Terraform |
+| CI/CD | Jenkins (declarative pipeline, running in Docker) |
+| Containers | Docker |
+| Orchestration | Kubernetes (GKE): Deployment, Service (LoadBalancer), namespaces |
+| Application | Python, Flask |
+| Quality | pytest, flake8 |
+| Planned | Helm, Prometheus, Grafana |
 
 ## Progress
 
@@ -22,6 +37,7 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 ## Architecture
  
 ![Jenkins to GKE pipeline](docs/Architecture_03.svg)
+
 ## Repository structure
 
 ```
