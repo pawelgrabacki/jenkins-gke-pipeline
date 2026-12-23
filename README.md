@@ -43,12 +43,12 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 ```
 app/                Flask application (main.py)
 tests/              pytest tests
-infra/gke/          Terraform: VPC, firewall, GKE cluster, Artifact Registry
+infra/gke/          Terraform: VPC, firewall, GKE cluster, Artifact Registry, IAM
 infra/jenkins/      Jenkins image (Dockerfile) + VM setup script
 k8s/flask-app/      Kubernetes manifests for the app (namespaces, Deployment, Service)
 k8s/nginx-test/     Test deployment used to try out GKE before the real app
 monitoring/         Prometheus / Grafana config (planned, installed with Helm)
-docs/               Screenshots for the devlog
+docs/               Screenshots, documentation
 Dockerfile          App image
 Jenkinsfile         CI/CD pipeline
 requirements.txt    Python dependencies
@@ -65,5 +65,7 @@ Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** n
 
 > **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl set image`. Next step: move deployments to a Helm chart and add **test** and **prod** environments (dev → test → prod).
 
+## Design decisions
 
+<details>
 [LICENSE](LICENSE.md)
