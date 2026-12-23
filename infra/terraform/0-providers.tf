@@ -1,6 +1,11 @@
 terraform {
   required_version = ">= 1.5"
 
+  backend "gcs" {
+    bucket = "jenkins-gke-pipeline-tfstate"
+    prefix = "terraform"
+  }
+
   required_providers {
     google = {
       source  = "hashicorp/google"
