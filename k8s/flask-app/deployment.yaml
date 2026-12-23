@@ -1,4 +1,4 @@
-# Namespaces   dev/test/prod (for now dev is main focus)
+# Namespaces   dev/test/prod (for now dev is main focus)* i will use helm for this later on
 apiVersion: v1
 kind: Namespace
 metadata:
