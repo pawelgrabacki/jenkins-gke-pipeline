@@ -1,3 +1,24 @@
+## 23.12.2026
+
+- Cleaned up GitHub branches, deleted old merged ones, kept only `main` and `dev`
+- Reworked README: links, tech stack table, pipeline section, workflow (GitHub Flow + issues), updated note on environments
+- New architecture diagram (SVG) matching the real setup - `set image` deploy, `app-images/flask-app`, 3 pods in `flask-app-dev`, no HPA (mermaind graph does not work in github moblie app)
+- Fixed README inconsistencies (path filter that triggers builds, IAM in Terraform, Jenkins VM created with gcloud script)
+- Numbered Terraform files in dependency order for readability (`0-providers.tf` ... `5-iam.tf`) - Terraform itself ignores file order
+- Added (and made them executable)`jenkins-vm-start.sh` and `jenkins-vm-stop.sh` to stop Jenkins VM when not in use and save costs
+- Fixed `jenkins-vm-create.sh` - now attaches `jenkins-sa` (cloud-platform scope), same as the running VM
+- Checked `jenkins-sa` roles: `artifactregistry.writer` only on `app-images` repo, `container.developer` on project
+- Plan: Helm chart for dev/test/prod, then monitoring (Prometheus + Grafana with Helm)
+
+Screenshots
+
+Current:
+![docs/Architecture_03](docs/Architecture_03.svg)
+Planned:
+![docs/Architecture_03](docs/Architecture_04.svg)
+
+
+
 ## 21.12.2026
 
 - Added Deploy stage to Jenkinsfile  (`get-credentials`, `kubectl set image`, `kubectl rollout status`)
