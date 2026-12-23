@@ -1,7 +1,5 @@
 # Terraform
 .terraform/
-*.tfvars
-*.tfvars.json
 *.tfstate
 *.tfstate.*
 *.exe
