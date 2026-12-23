@@ -10,6 +10,3 @@ resource "google_storage_bucket" "test_bucket" {
   force_destroy = true
 }
 
-output "test_bucket_url" {
-  value = google_storage_bucket.test_bucket.url
-}
