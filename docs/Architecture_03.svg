@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1522 1254" width="1522" height="1254" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><title>Jenkins to GKE pipeline architecture</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b98a9"/></marker></defs><rect width="1522" height="1254" fill="#0d1117"/><rect x="386" y="250" width="1122" height="990" fill="#131a24" stroke="#4b5a70" stroke-width="1.5" />
+<rect x="410" y="300" width="1074" height="680" fill="#182230" stroke="#4f8fd6" stroke-width="1.5" />
+<rect x="434" y="436" width="284" height="448" fill="#211d1c" stroke="#a8673a" stroke-width="1.5" />
+<rect x="974" y="370" width="486" height="464" fill="#14272b" stroke="#358f7c" stroke-width="1.5" />
+<rect x="998" y="420" width="438" height="318" fill="#173136" stroke="#358f7c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="410" y="283" font-size="22" fill="#e6edf3" text-anchor="start">GCP project: jenkins-gke-pipeline</text>
+<text x="434" y="333" font-size="22" fill="#e6edf3" text-anchor="start">VPC: jenkins-gke-vpc</text>
+<text x="458" y="468" font-size="22" fill="#e6edf3" text-anchor="start">GCE VM: jenkins-vm</text>
+<text x="1060" y="403" font-size="22" fill="#e6edf3" text-anchor="start">GKE Standard: jenkins-gke-cluster</text>
+<text x="1060" y="453" font-size="22" fill="#e6edf3" text-anchor="start">namespace: flask-app-dev</text>
+<text x="1217" y="778.5" font-size="24" fill="#a9b4c2" text-anchor="middle">zonal, europe-central2-a</text>
+<text x="1217" y="810.5" font-size="24" fill="#a9b4c2" text-anchor="middle">1 node e2-medium</text>
+<text x="1346" y="884.5" font-size="24" fill="#a9b4c2" text-anchor="middle">subnet 10.10.0.0/24</text>
+<text x="1346" y="916.5" font-size="24" fill="#a9b4c2" text-anchor="middle">pods 10.20.0.0/16</text>
+<text x="1346" y="948.5" font-size="24" fill="#a9b4c2" text-anchor="middle">services 10.30.0.0/20</text>
+<rect x="14" y="514" width="140" height="56" fill="#262d38" stroke="#8b98a9" stroke-width="1.5" />
+<text x="84.0" y="550.5" font-size="24" fill="#e6edf3" text-anchor="middle">Admin PC</text>
+<rect x="386" y="150" width="238" height="56" fill="#262d38" stroke="#8b98a9" stroke-width="1.5" />
+<text x="505.0" y="186.5" font-size="24" fill="#e6edf3" text-anchor="middle">git push / PR merge</text>
+<rect x="700" y="150" width="170" height="56" fill="#262d38" stroke="#8b98a9" stroke-width="1.5" />
+<text x="785.0" y="186.5" font-size="24" fill="#e6edf3" text-anchor="middle">GitHub: main</text>
+<rect x="630" y="42" width="140" height="56" fill="#262d38" stroke="#8b98a9" stroke-width="1.5" />
+<text x="700.0" y="78.5" font-size="24" fill="#e6edf3" text-anchor="middle">Browser</text>
+<rect x="942" y="14" width="200" height="112" fill="#262d38" stroke="#8b98a9" stroke-width="1.5" />
+<text x="1042.0" y="46.5" font-size="24" fill="#e6edf3" text-anchor="middle">Google Cloud</text>
+<text x="1042.0" y="78.5" font-size="24" fill="#e6edf3" text-anchor="middle">Load Balancer</text>
+<text x="1042.0" y="110.5" font-size="24" fill="#e6edf3" text-anchor="middle">external IP</text>
+<rect x="462" y="486" width="228" height="112" fill="#4a2c17" stroke="#f0883e" stroke-width="1.5" />
+<text x="576.0" y="518.5" font-size="24" fill="#ffe8d6" text-anchor="middle">Jenkins container</text>
+<text x="576.0" y="550.5" font-size="24" fill="#ffe8d6" text-anchor="middle">service account:</text>
+<text x="576.0" y="582.5" font-size="24" fill="#ffe8d6" text-anchor="middle">jenkins-sa</text>
+<rect x="462" y="742" width="228" height="112" fill="#4a2c17" stroke="#f0883e" stroke-width="1.5" />
+<text x="576.0" y="774.5" font-size="24" fill="#ffe8d6" text-anchor="middle">Docker image</text>
+<text x="576.0" y="806.5" font-size="24" fill="#ffe8d6" text-anchor="middle">flask-app:</text>
+<text x="576.0" y="838.5" font-size="24" fill="#ffe8d6" text-anchor="middle">BUILD_NUMBER</text>
+<rect x="1024" y="534" width="220" height="112" fill="#123d33" stroke="#3fb99a" stroke-width="1.5" />
+<text x="1134.0" y="566.5" font-size="24" fill="#d5f5ec" text-anchor="middle">Service</text>
+<text x="1134.0" y="598.5" font-size="24" fill="#d5f5ec" text-anchor="middle">type:</text>
+<text x="1134.0" y="630.5" font-size="24" fill="#d5f5ec" text-anchor="middle">LoadBalancer :80</text>
+<rect x="1320" y="472" width="90" height="56" fill="#123d33" stroke="#3fb99a" stroke-width="1.5" />
+<text x="1365.0" y="508.5" font-size="24" fill="#d5f5ec" text-anchor="middle">pod</text>
+<rect x="1320" y="562" width="90" height="56" fill="#123d33" stroke="#3fb99a" stroke-width="1.5" />
+<text x="1365.0" y="598.5" font-size="24" fill="#d5f5ec" text-anchor="middle">pod</text>
+<rect x="1320" y="652" width="90" height="56" fill="#123d33" stroke="#3fb99a" stroke-width="1.5" />
+<text x="1365.0" y="688.5" font-size="24" fill="#d5f5ec" text-anchor="middle">pod</text>
+<path d="M760 1026V1192A190 18 0 0 0 1140 1192V1026" fill="#33265c" stroke="#a78bfa" stroke-width="1.5"/><ellipse cx="950" cy="1026" rx="190" ry="18" fill="#33265c" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="950" y="1080.5" font-size="24" fill="#ede9fe" text-anchor="middle">Artifact Registry</text>
+<text x="950" y="1112.5" font-size="24" fill="#ede9fe" text-anchor="middle">europe-central2-docker.pkg.dev</text>
+<text x="950" y="1144.5" font-size="24" fill="#ede9fe" text-anchor="middle">/jenkins-gke-pipeline</text>
+<text x="950" y="1176.5" font-size="24" fill="#ede9fe" text-anchor="middle">/app-images/flask-app</text>
+<polyline points="154,542 460,542" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="624,178 698,178" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="770,70 940,70" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1042,126 1042,532" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="676,486 785,208" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="690,542 996,542" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="576,598 576,740" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="690,798 846,798 846,1009" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1244,554.0 1318,500" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1244,590.0 1318,590" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1244,626.0 1318,680" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1060,1011 1060,836" fill="none" stroke="#8b98a9" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="174.0" y="494.0" width="188" height="96" fill="#2b3442"/>
+<text x="268" y="518.5" font-size="24" fill="#e6edf3" text-anchor="middle">IAP tunnel</text>
+<text x="268" y="550.5" font-size="24" fill="#e6edf3" text-anchor="middle">SSH :22</text>
+<text x="268" y="582.5" font-size="24" fill="#e6edf3" text-anchor="middle">Jenkins UI :8080</text>
+<rect x="793.0" y="54.0" width="114" height="32" fill="#2b3442"/>
+<text x="850" y="78.5" font-size="24" fill="#e6edf3" text-anchor="middle">HTTP :80</text>
+<rect x="621.0" y="348.0" width="192" height="64" fill="#2b3442"/>
+<text x="717" y="372.5" font-size="24" fill="#e6edf3" text-anchor="middle">polls every 2 min</text>
+<text x="717" y="404.5" font-size="24" fill="#e6edf3" text-anchor="middle">(outbound)</text>
+<rect x="740.0" y="478.0" width="196" height="128" fill="#2b3442"/>
+<text x="838" y="502.5" font-size="24" fill="#e6edf3" text-anchor="middle">kubectl set image</text>
+<text x="838" y="534.5" font-size="24" fill="#e6edf3" text-anchor="middle">+ rollout status</text>
+<text x="838" y="566.5" font-size="24" fill="#e6edf3" text-anchor="middle">(container</text>
+<text x="838" y="598.5" font-size="24" fill="#e6edf3" text-anchor="middle">.developer)</text>
+<rect x="488.0" y="648.0" width="176" height="32" fill="#2b3442"/>
+<text x="576" y="672.5" font-size="24" fill="#e6edf3" text-anchor="middle">lint, test, build</text>
+<rect x="758.0" y="750.0" width="176" height="96" fill="#2b3442"/>
+<text x="846" y="774.5" font-size="24" fill="#e6edf3" text-anchor="middle">docker push</text>
+<text x="846" y="806.5" font-size="24" fill="#e6edf3" text-anchor="middle">(artifactregistry</text>
+<text x="846" y="838.5" font-size="24" fill="#e6edf3" text-anchor="middle">.writer)</text>
+<rect x="932.0" y="886.0" width="256" height="64" fill="#2b3442"/>
+<text x="1060" y="910.5" font-size="24" fill="#e6edf3" text-anchor="middle">image pull</text>
+<text x="1060" y="942.5" font-size="24" fill="#e6edf3" text-anchor="middle">(node service account)</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMjcwOTdmNy0zZjA4LTRiYjYtYTBjOC1iYTc4NjNhZmE3NDQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOBwdJT5sl58FxK62Xh5WjAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZGIwMWIyYy1iMzI0LTQ0MjctYWM2NS1iODhkNjJkMTY0ZTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoHG9KsmYI0kR+D5O90oq+fwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0rfjW9HK5E5EnI/37J0utxBnJXgmAkZh+lMyrL3kwEmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMDuYjFrXolwLhqHBQT3cfEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGIgOsn8c/wAf0AS6vrosN9WLEsUpmznM4Rln4XqzdytZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLlZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUyNzA5N2Y3LTNmMDgtNGJiNi1hMGM4LWJhNzg2M2FmYTc0NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM2NmY2NzAzLWMyYzMtNDc5Yy1iYjQ1LTBkMDFmODBjNWU5Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDSt+Nb0crkTkScj/fsnS63EGcleCYCRmH6UzKsveTASaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggue0nErqMwBLkD7ZDeRwNDd0InVz6LT4Xy4ieHkyx6mSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyA+mqCwb1uHMSQa+LPh1tmLmjKtt86CnnUXnhas6Ya10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAm7Li6cljtA9wFCNxZAe87jN5ztjwnJIzk9F2rTUv2bSymPMAJdFGU30HPfBf5++Exfmr4AVmWV8OSc9dYeSaE=</c2pa:manifest></metadata></svg>
