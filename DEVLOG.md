@@ -13,6 +13,7 @@ Done:
 
 Next:
 
+- Migrate terraform.tfstate to gcs bucket
 - Swap Flask dev server to gunicorn
 - Helm chart for dev/test/prod, then monitoring (Prometheus + Grafana with Helm)
 - Found: page shows `Jenkins Build Number: unknown` - BUILD_NUMBER is not passed into the container yet (next fix)
