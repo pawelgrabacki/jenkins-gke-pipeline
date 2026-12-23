@@ -49,8 +49,9 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 ```
 app/                Flask application (main.py)
 tests/              pytest tests
-infra/gke/          Terraform: VPC, firewall, GKE cluster, Artifact Registry, IAM
-infra/jenkins/      Jenkins image (Dockerfile) + VM setup script
+infra/bootstrap/    One-time bootstrap: GCS bucket for Terraform state
+infra/terraform/    Terraform: VPC, firewall, GKE cluster, Artifact Registry, IAM
+infra/jenkins/      Jenkins image (Dockerfile) + VM create/start/stop scripts
 k8s/flask-app/      Kubernetes manifests for the app (namespaces, Deployment, Service)
 k8s/nginx-test/     Test deployment used to try out GKE before the real app
 monitoring/         Prometheus / Grafana config (planned, installed with Helm)
