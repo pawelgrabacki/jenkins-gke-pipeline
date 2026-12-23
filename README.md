@@ -21,7 +21,7 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
  
 ## Architecture
  
-![Jenkins to GKE pipeline](docs/Architecture_01.svg)
+![Jenkins to GKE pipeline](docs/Architecture_02.svg)
 
 ## Repository structure
 
