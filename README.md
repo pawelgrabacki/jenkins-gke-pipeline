@@ -57,6 +57,8 @@ infra/terraform/    Terraform: VPC, firewall, GKE cluster, Artifact Registry, IA
 infra/jenkins/      Jenkins image (Dockerfile) + VM create/start/stop scripts
 k8s/flask-app/      (Test) Raw manifests will be replaced by charts/flask-app 
 k8s/nginx-test/     Test deployment used to try out GKE before the real app
+charts/flask-app/   Helm chart for the app (values per environment: dev/test/prod)
+scripts/            Pipeline helper scripts (planned: deploy.sh wrapping helm upgrade)
 monitoring/         Prometheus / Grafana config (planned, installed with Helm)
 docs/               Screenshots, documentation
 Dockerfile          App image
