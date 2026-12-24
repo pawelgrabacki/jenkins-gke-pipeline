@@ -3,21 +3,6 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: flask-app-dev
-
----
-
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: flask-app-test
-
----
-
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: flask-app-prod
-
 ---
 # Deployment for the flask-app with 3 replicas and resource requests and limits 
 apiVersion: apps/v1
