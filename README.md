@@ -70,6 +70,21 @@ requirements.txt    Python dependencies
 ## Infrastructure
 Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** network (own subnet, firewall rules and IP ranges for pods/services) instead of the `default` network. Jenkins has no ports open to the internet: the admin reaches SSH and the Jenkins UI only through a Google IAP tunnel, and Jenkins polls GitHub for changes (GitHub can't reach it, so no webhook). The cluster is **GKE Standard** with a manually managed node pool. The Kubernetes `Service` of type `LoadBalancer` provisions a Google Cloud Load Balancer with an external IP that routes traffic from the internet to the app pods.
 
+## Known limitations & next steps
+
+| Limitation | Next step |
+|---|---|
+| Flask dev server, runs as root on port 80 | gunicorn, non-root user, port 8080 |
+| No readiness/liveness probes | probes on `/health` |
+| `BUILD_NUMBER` not passed into the image (page shows `unknown`) | `ARG`/`ENV` in Dockerfile + `--build-arg` |
+| Built images pile up on the Jenkins VM (20 GB disk) | `post { always { ... } }` in Jenkinsfile: remove local images after push |
+| Every build adds an image to Artifact Registry | Artifact Registry cleanup policy: keep only the last N images |
+| Manifest image tag (`v1`) differs from deployed tag | Helm chart, image tag set by Jenkins |
+| Default node pool with default Compute SA, 100 GB disk | separate node pool with own minimal SA |
+| Jenkins VM setup partly manual | startup script, Jenkins Configuration as Code |
+| Single zone, single node, HTTP only | regional cluster, Ingress + TLS (out of scope for now) |
+
+
 > **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl set image`. Next step: move deployments to a Helm chart and add **test** and **prod** environments (dev → test → prod).
 
 
