@@ -4,6 +4,8 @@
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?logo=jenkins&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 
@@ -53,7 +55,7 @@ tests/              pytest tests
 infra/bootstrap/    One-time bootstrap: GCS bucket for Terraform state
 infra/terraform/    Terraform: VPC, firewall, GKE cluster, Artifact Registry, IAM
 infra/jenkins/      Jenkins image (Dockerfile) + VM create/start/stop scripts
-k8s/flask-app/      Kubernetes manifests for the app (namespaces, Deployment, Service)
+k8s/flask-app/      (Test) Raw manifests will be replaced by charts/flask-app 
 k8s/nginx-test/     Test deployment used to try out GKE before the real app
 monitoring/         Prometheus / Grafana config (planned, installed with Helm)
 docs/               Screenshots, documentation
