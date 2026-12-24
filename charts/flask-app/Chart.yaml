@@ -1,1 +1,6 @@
-#TODO
+apiVersion: v2
+name: flask-app
+description: Flask demo app for jenkins-gke-pipeline
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
