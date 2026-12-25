@@ -1,3 +1,42 @@
+## 25.12.2026
+
+Done:
+
+- Created proper folder structure + files for HELM charts, templates, values
+- Picked Grafana dashboard that will hopefully be used in this project [LINK](https://grafana.com/grafana/dashboards/15758-kubernetes-views-namespaces/)  id: `15758`
+- Filled in Helm chart for flask-app (Chart.yaml, templates with values), checked it with `helm template`
+- Moved monitoring to `infra/monitoring/` + added `install.sh` / `uninstall.sh` (kube-prometheus-stack with Helm, separate `monitoring` namespace, not part of the pipeline)
+- First test of monitoring on GKE - Prometheus, Grafana, Alertmanager, node-exporter and kube-state-metrics all running on one node
+- Prometheus targets are UP, Grafana opened with `kubectl port-forward` (no IAP needed for this)
+- Deployed flask-app pod manually to `flask-app-dev` and watched it in Grafana (Namespace (Pods) dashboard shows its CPU and memory)
+- Found: my own dashboard JSON files are not loaded automatically
+
+Next:
+
+- Swap Flask dev server to gunicorn
+- Found: page shows `Jenkins Build Number: unknown` - BUILD_NUMBER is not passed into the container yet (next fix)
+- Helm chart for dev/test/prod
+- Values per environment (dev/test/prod)
+- Load my dashboards from the repo + set Kubernetes Views as home dashboard
+- Swap Flask dev server to gunicorn
+
+
+
+
+Screenshots:
+
+Grafana - manually deployed flask-app pod in `flask-app-dev`:
+![docs/49](docs/49.png)
+
+Prometheus targets (all UP):
+![docs/47](docs/47.png)
+
+Grafana - cluster resources:
+![docs/48](docs/48.png)
+
+![docs/46](docs/46.png)
+
+
 ## 23.12.2026
 
 Done:
