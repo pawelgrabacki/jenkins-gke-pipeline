@@ -43,9 +43,9 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 - [ ] Environments: dev / test / prod (Deployment will be done with Helm)
 - [ ] Monitoring: uptime check on /health, dashboards and alerts (will be done with Helm)
  
-## Architecture
+## Architecture (Planned)
  
-![Jenkins to GKE pipeline](docs/Architecture_03.svg)
+![Jenkins to GKE pipeline](docs/Architecture_04.svg)
 
 ## Repository structure
 
@@ -79,18 +79,18 @@ Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** n
 
 | Limitation | Next step |
 |---|---|
-| Flask dev server, runs as root on port 80 | gunicorn, non-root user, port 8080 |
-| No readiness/liveness probes | probes on `/health` |
-| `BUILD_NUMBER` not passed into the image (page shows `unknown`) | `ARG`/`ENV` in Dockerfile + `--build-arg` |
+| App container runs as root on port 80 | non-root user, port 8080 |
+| Deploy uses raw manifest + `sed` to swap the image tag; Helm chart exists but isn't used by the pipeline yet | `helm upgrade --install` with `--set image.tag=$BUILD_NUMBER` |
+| Dev tools (flake8, pytest) are installed into the production image | split into `requirements.txt` + `requirements-dev.txt` |
 | Built images pile up on the Jenkins VM (20 GB disk) | `post { always { ... } }` in Jenkinsfile: remove local images after push |
 | Every build adds an image to Artifact Registry | Artifact Registry cleanup policy: keep only the last N images |
-| Manifest image tag (`v1`) differs from deployed tag | Helm chart, image tag set by Jenkins |
 | Default node pool with default Compute SA, 100 GB disk | separate node pool with own minimal SA |
+| Jenkins SA has `container.developer` on the whole project | limit access to the app namespaces (Kubernetes RBAC) |
 | Jenkins VM setup partly manual | startup script, Jenkins Configuration as Code |
 | Single zone, single node, HTTP only | regional cluster, Ingress + TLS (out of scope for now) |
 
 
-> **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl set image`. Next step: move deployments to a Helm chart and add **test** and **prod** environments (dev → test → prod).
+> **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl apply` + `rollout status`. Next step: move deployments to the Helm chart and add **test** and **prod** environments (dev → test → prod).
 
 
 [LICENSE](LICENSE.md)
