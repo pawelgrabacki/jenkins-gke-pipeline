@@ -16,4 +16,4 @@ ENV BUILD_NUMBER=${BUILD_NUMBER}
 
 EXPOSE 80
 
-CMD ["python", "app/main.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:80", "--workers", "2", "app.main:app"]
