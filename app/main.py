@@ -41,7 +41,7 @@ def hello():
             <p>Update #8 on main 25.12.2026 18:01</p>
             <p>Update #9 on main 25.12.2026 18:06</p>
             <p>Update #10 on main 25.12.2026 18:16</p>
-            <p>Update #11 on main 25.12.2026 18:25 Deployment with kubernets deployment.yaml + (got monitoring working prometheus and grfana HELM) its for testig</p>
+            <p>Update #11 on main 25.12.2026 18:30 k8s (got monitoring working prometheus and grfana HELM)</p>
         </body>
     </html>
     """
