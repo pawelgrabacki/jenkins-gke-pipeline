@@ -1,3 +1,31 @@
+ ## 26.12.2026
+
+ Done:
+
+ - Build number is now working correctly
+ - Migration to Gunicorn instead of flask dev server
+ - Added readiness/liveness probes on `/health` to the Helm chart and the k8s test manifest (#104)
+ - flake8 `max-line-length` back to 120 (was 180 for a while), all lines fit
+ - README: updated "Known limitations & next steps" (removed fixed items: dev server, probes, build number; added dev tools in prod image, Jenkins SA scope), switched to new architecture diagram `Architecture_04.svg`
+
+Next:
+
+- Deploy with Helm from Jenkins (`helm upgrade --install --set image.tag=$BUILD_NUMBER`) instead of raw manifest + `sed`
+- Values per environment (dev/test/prod)
+- Replace "Update #1..#12" list on the app page with build number / commit / environment
+
+Screenshots:
+
+Build #35 deployed to GKE - Jenkins stages + deploy log, app on the LoadBalancer IP, pods in `kubectl` and in Grafana:
+![docs/52](docs/52.png)
+
+Gunicorn - local test of the new image (`docker build` + `docker run`, `/health` in the browser):
+![docs/51](docs/51.png)
+
+Build number working - app page shows the same number as the Jenkins build (#33):
+![docs/50](docs/50.png)
+
+
 ## 25.12.2026
 
 Done:
