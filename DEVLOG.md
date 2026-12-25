@@ -18,10 +18,6 @@ Next:
 - Helm chart for dev/test/prod
 - Values per environment (dev/test/prod)
 - Load my dashboards from the repo + set Kubernetes Views as home dashboard
-- Swap Flask dev server to gunicorn
-
-
-
 
 Screenshots:
 
