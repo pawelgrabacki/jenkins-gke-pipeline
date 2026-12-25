@@ -25,6 +25,19 @@ spec:
           image: europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app:v1
           ports:
             - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health 
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
           resources:
             requests:
               cpu: 50m
