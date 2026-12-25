@@ -36,7 +36,7 @@ pipeline {
 
     stage('Build') {
       steps {
-        sh 'docker build -t flask-app:$BUILD_NUMBER .'
+        sh 'docker build --build-arg BUILD_NUMBER=$BUILD_NUMBER -t flask-app:$BUILD_NUMBER .'
       }
     }
 
