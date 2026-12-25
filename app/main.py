@@ -42,6 +42,7 @@ def hello():
             <p>Update #9 on main 25.12.2026 18:06</p>
             <p>Update #10 on main 25.12.2026 18:16</p>
             <p>Update #11 on main 25.12.2026 18:30 k8s (got monitoring working prometheus and grfana HELM)</p>
+            <p>Update #12 on main 25.12.2026 19:10 k8s deployment build number is working + migrated to  gunicorn </p>
         </body>
     </html>
     """
