@@ -1,0 +1,18 @@
+#TODOreplicaCount: 1
+
+image:
+  repository: europe-central2-docker.pkg.dev/jenkins-gke-pipeline/app-images/flask-app
+  tag: latest          
+
+containerPort: 80
+
+service:
+  type: LoadBalancer
+  port: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
