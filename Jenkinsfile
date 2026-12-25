@@ -55,11 +55,11 @@ pipeline {
 
     stage('Deploy') {
       steps {
-        sh '''
-          gcloud container clusters get-credentials jenkins-gke-cluster --zone europe-central2-a --project jenkins-gke-pipeline
-          kubectl set image deployment/flask-app flask-app=$IMAGE -n flask-app-dev
-          kubectl rollout status deployment/flask-app -n flask-app-dev --timeout=120s
-        '''
+       sh '''
+        gcloud container clusters get-credentials jenkins-gke-cluster --zone europe-central2-a --project jenkins-gke-pipeline
+        sed "s|flask-app:v1|flask-app:${BUILD_NUMBER}|" k8s/flask-app/deployment.yaml | kubectl apply -f -
+        kubectl rollout status deployment/flask-app -n flask-app-dev --timeout=120s
+      '''
       }
     }
   }
