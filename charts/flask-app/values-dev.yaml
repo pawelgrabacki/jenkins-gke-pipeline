@@ -1,0 +1,2 @@
+# dev overrides, defaults are in values.yaml
+replicaCount: 3
