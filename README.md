@@ -14,7 +14,8 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 ## Links
 
 - [Devlog](DEVLOG.md)
-- [Demo video: end-to-end CI/CD run (PR merge -> deploy to GKE)](https://www.youtube.com/watch?v=geyLtb3bk0M)
+- [Demo video #2: Helm deploy to GKE + live monitoring (Prometheus/Grafana)](https://www.youtube.com/watch?v=-w10LY3JEBU)
+- [Demo video #1: end-to-end CI/CD run (PR merge -> deploy to GKE with kubectl)](https://www.youtube.com/watch?v=geyLtb3bk0M)
 - [Jenkins-gke-pipeline GitHub project](https://github.com/users/pawelgrabacki/projects/20)  
 
 ## Tech stack
