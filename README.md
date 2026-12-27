@@ -29,7 +29,7 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 | Orchestration | Kubernetes (GKE): Deployment, Service (LoadBalancer), namespaces |
 | Application | Python, Flask |
 | Quality | pytest, flake8 |
-| Planned | Helm, Prometheus, Grafana |
+| Observability | Helm, Prometheus, Grafana |
 
 ## Progress
 
@@ -40,9 +40,10 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 - [x] GKE Standard cluster (Terraform, VPC-native)
 - [x] Jenkinsfile: lint, test (runs automatically on push)
 - [x] Jenkinsfile: build, push image to Artifact Registry
-- [x] Jenkinsfile: deploy to GKE dev namespace (`kubectl set image` + `rollout status`)
-- [ ] Environments: dev / test / prod (Deployment will be done with Helm)
-- [ ] Monitoring: uptime check on /health, dashboards and alerts (will be done with Helm)
+- [x] Jenkinsfile: deploy to GKE dev namespace with Helm (`helm upgrade --install --set image.tag=$BUILD_NUMBER --wait`)
+- [x] Monitoring: Prometheus + Grafana (kube-prometheus-stack installed with Helm), Grafana dashboards
+- [ ] Environments: dev / test / prod (one Helm chart, values file per environment)
+- [ ] Monitoring: uptime check on /health and alerts
  
 ## Architecture (Planned)
  
@@ -53,18 +54,19 @@ A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to 
 ```
 app/                Flask application (main.py)
 tests/              pytest tests
+charts/flask-app/   Helm chart for the app, deployed by Jenkins (values.yaml + values-dev/test/prod.yaml)
 infra/bootstrap/    One-time bootstrap: GCS bucket for Terraform state
 infra/terraform/    Terraform: VPC, firewall, GKE cluster, Artifact Registry, IAM
-infra/jenkins/      Jenkins image (Dockerfile) + VM create/start/stop scripts
-k8s/flask-app/      (Test) Raw manifests will be replaced by charts/flask-app 
+infra/jenkins/      Jenkins image (Dockerfile with gcloud, kubectl, Helm) + VM create/start/stop scripts
+infra/monitoring/   kube-prometheus-stack (Prometheus + Grafana): values, dashboards, install/uninstall scripts
+k8s/flask-app/      Old raw manifest, replaced by charts/flask-app (no longer used)
 k8s/nginx-test/     Test deployment used to try out GKE before the real app
-charts/flask-app/   Helm chart for the app (values per environment: dev/test/prod)
-scripts/            Pipeline helper scripts (planned: deploy.sh wrapping helm upgrade)
-monitoring/         Prometheus / Grafana config (planned, installed with Helm)
-docs/               Screenshots, documentation
+scripts/            Pipeline helper scripts (empty for now)
+docs/               Architecture diagrams, screenshots
 Dockerfile          App image
-Jenkinsfile         CI/CD pipeline
+Jenkinsfile         CI/CD pipeline: lint, test, build, push, Helm deploy
 requirements.txt    Python dependencies
+DEVLOG.md           Project log with progress and screenshots
 ```
 
 ## Workflow
@@ -81,7 +83,6 @@ Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** n
 | Limitation | Next step |
 |---|---|
 | App container runs as root on port 80 | non-root user, port 8080 |
-| Deploy uses raw manifest + `sed` to swap the image tag; Helm chart exists but isn't used by the pipeline yet | `helm upgrade --install` with `--set image.tag=$BUILD_NUMBER` |
 | Dev tools (flake8, pytest) are installed into the production image | split into `requirements.txt` + `requirements-dev.txt` |
 | Built images pile up on the Jenkins VM (20 GB disk) | `post { always { ... } }` in Jenkinsfile: remove local images after push |
 | Every build adds an image to Artifact Registry | Artifact Registry cleanup policy: keep only the last N images |
@@ -91,7 +92,7 @@ Both the Jenkins VM and the GKE cluster run in a dedicated **jenkins-gke-vpc** n
 | Single zone, single node, HTTP only | regional cluster, Ingress + TLS (out of scope for now) |
 
 
-> **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with `kubectl apply` + `rollout status`. Next step: move deployments to the Helm chart and add **test** and **prod** environments (dev → test → prod).
+> **Note:** The current version deploys only to the **dev** environment (`flask-app-dev` namespace) with the Helm chart (`charts/flask-app` + `values-dev.yaml`); `--wait` makes the build fail if the new pods don't become ready. Next step: add **test** and **prod** environments with their own values files (dev → test → prod).
 
 
 [LICENSE](LICENSE.md)
