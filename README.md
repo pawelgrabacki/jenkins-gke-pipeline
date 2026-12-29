@@ -12,7 +12,7 @@
 A small Python/Flask web app with a full CI/CD pipeline. When code is pushed to `main`, Jenkins tests it, packages it as a Docker image, publishes the image to Google Artifact Registry and deploys it to a Kubernetes cluster on Google Cloud (GKE). Jenkins itself runs in a Docker container on a Compute Engine VM.
 
 ## Demo
-[Devlog](docs/CI-CDv2.gif)
+![cicdv2](docs/CI-CDv2.gif)
 
 ## Links
 
